@@ -9,8 +9,8 @@ import {
 
 async function init() {
   const [pianoData, songsData] = await Promise.all([
-    fetchJSON('/config/pianoData.json'),
-    fetchJSON('/config/songsData.json'),
+    fetchJSON('config/pianoData.json'),
+    fetchJSON('config/songsData.json'),
   ]);
 
   buildPiano(pianoData);

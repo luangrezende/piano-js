@@ -69,7 +69,7 @@ Songs are plain JSON files. Each entry in `musicSheet` defines which notes play 
     "piano": [
       {
         "title": "My Song - Artist Name",
-        "filepath": "/songs/piano/my-song.json"
+        "filepath": "songs/piano/my-song.json"
       }
     ]
   }
