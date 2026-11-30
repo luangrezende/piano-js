@@ -1,116 +1,123 @@
 # PIANO JS
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-3.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Stack](https://img.shields.io/badge/stack-Vanilla%20JS%20%7C%20Web%20Audio%20API-lightgrey)
-![Deploy](https://img.shields.io/badge/deploy-Railway-blueviolet)
 
-A browser-based virtual piano with audio synthesis, song playback, and switchable keyboard layouts. No frameworks, no bundler, just ES Modules and the Web Audio API.
+A small piano you can play in the browser, with a sound I built from scratch on the Web Audio API and songs written as plain JSON sheets. No frameworks, no bundler, no samples: just ES modules, a few oscillators and a wooden case named Celina.
 
-## Overview
+**Play it:** https://luangrezende.github.io/piano-js/
 
-piano-js renders a playable piano keyboard in the browser. Notes are synthesized in real time using additive synthesis: each note is a stack of sine-wave partials (harmonics) defined in `config/pianoData.json`, each with an instant attack and an exponential decay. There is no sustain or release stage. Songs are stored as JSON sequences and played back through an instrument-agnostic player. The UI is intentionally minimal and runs entirely as a static site.
+## What it does
 
-## Tech Stack
+- **Three octaves (C3 to C6)** played with the mouse, touch (slide a finger across the keys) or the computer keyboard.
+- **Shift** plays the same key one octave lower, and **Space** is the sustain pedal.
+- **Two-hand songs.** The player books every note on the audio clock a little ahead of time, so the left and right hands stay together even when the page is busy, and the keys move along with the music.
+- **Classic / clean** case, **keys / notes** labels and a **PT / EN** switch.
+- On a small screen the piano shrinks to fit instead of being cut off.
 
-- Vanilla JavaScript (ES Modules)
-- Web Audio API (`OscillatorNode`, `GainNode`, exponential decay envelope)
-- CSS3 (custom properties, animations)
-- [serve](https://github.com/vercel/serve) — static file server
-- Railway — production deployment
+## How the sound is made
 
-## Getting Started
+Each note is a stack of sine partials, set in `config/pianoData.json` under `sound`:
 
-**Prerequisites:** Node.js (any version that runs `npx serve`; no other dependencies are installed)
+| Setting | What it does |
+|---|---|
+| `harmonics` | Level and decay time of each partial (1x, 2x, 3x… the note frequency). Higher notes die faster, like real strings. |
+| `inharmonicity` | Stretches the upper partials a little (`f·n·√(1 + B·n²)`), which is what makes a piano string sound like a piano and not an organ. |
+| `unisonCents` | The fundamental is played by two oscillators a hair out of tune, the way a piano has two or three strings per note. |
+| `hammer` | A short burst of filtered noise at the start of each note, the felt hitting the string. |
+| `release` | How long a note takes to fade after you let go. |
+| `reverb` | A small room, made from a generated impulse response (no audio files). |
 
-```bash
-git clone https://github.com/luangrezende/piano-js.git
-cd piano-js
-npm run dev
-```
+How hard a note is played also changes its color: soft notes lose more of the upper partials than loud ones. Everything goes through a gentle compressor so a big chord doesn't clip.
 
-Open [http://localhost:3000](http://localhost:3000).
+## Writing a song
 
-## Project Structure
-
-```
-piano-js/
-├── index.html              # Page markup
-├── serve.json              # serve config (directory listing off)
-├── config/
-│   ├── pianoData.json      # Brand, key map (note, frequency, keyboard key) and harmonics
-│   └── songsData.json      # Song registry shown in the selector
-├── songs/piano/            # Song files (JSON sequences)
-└── src/
-    ├── main.js             # Entry point: loads config, builds the piano and controls
-    ├── style.css
-    ├── core/
-    │   ├── api.js          # JSON fetch helper
-    │   ├── audio.js        # Web Audio synthesis
-    │   └── player.js       # Song playback
-    ├── piano/piano.js      # Keyboard rendering, mouse/touch/keyboard input
-    └── ui/controls.js      # Song selector, play button, layout and label toggles
-```
-
-## Keyboard Mapping
-
-Notes can be played with the mouse, touch, or the computer keyboard (shortcuts with Ctrl, Alt or Meta held are ignored). The mapping comes from `config/pianoData.json`:
-
-| Octave | White keys | Black keys |
-|---|---|---|
-| C4 to B4 | `A` C4, `S` D4, `D` E4, `F` F4, `G` G4, `H` A4, `J` B4 | `Q` C#4, `W` D#4, `E` F#4, `R` G#4, `T` A#4 |
-| C5 to B5 | `K` C5, `L` D5, `;` E5, `Z` F5, `X` G5, `C` A5, `V` B5 | `Y` C#5, `U` D#5, `I` F#5, `O` G#5, `P` A#5 |
-
-The "keys" / "notes" toggle switches the on-key labels between these shortcuts and note names, and "classic" / "clean" switches the layout.
-
-## Deployment
-
-```bash
-npm start
-```
-
-Uses `${PORT:-3000}` — compatible with Railway and any platform that injects `$PORT` at runtime.
-
-`${PORT:-3000}` is POSIX shell syntax and does not work in the Windows `cmd` shell that `npm` uses by default on Windows. On Windows, use `npm run dev` (fixed port 3000) or run `npx --yes serve -l 3000 .` directly with the port you want.
-
-## Adding Songs
-
-Songs are plain JSON files. Each entry in `musicSheet` defines which notes play simultaneously and for how long.
-
-**1. Create the file** at `songs/piano/my-song.json`:
+Songs live in `songs/piano/`. A sheet has a tempo and one list of bars per hand:
 
 ```json
 {
-  "title": "My Song - Artist Name",
-  "musicSheet": [
-    { "notes": ["E4"], "duration": 300 },
-    { "notes": ["D4"], "duration": 300 },
-    { "notes": ["C4", "E4"], "duration": 600 },
-    { "notes": null, "duration": 200 }
-  ]
-}
-```
-
-- `notes` — array of note names (e.g. `"C4"`, `"F#3"`), or `null` for a rest
-- `duration` — how long the step lasts in milliseconds
-- `comment` fields are ignored by the player and can be used as section markers
-
-**2. Register it** in `config/songsData.json`:
-
-```json
-{
-  "songs": {
-    "piano": [
-      {
-        "title": "My Song - Artist Name",
-        "filepath": "songs/piano/my-song.json"
-      }
-    ]
+  "title": "Minuet in G - Christian Petzold",
+  "bpm": 112,
+  "release": 0.15,
+  "velocity": { "right": 0.75, "left": 0.5 },
+  "voices": {
+    "right": ["D5:1 G4:1/2 A4:1/2 B4:1/2 C5:1/2", "D5:1 G4:1 G4:1"],
+    "left":  ["G3+B3+D4:2 A3:1",                 "B3:3"]
   }
 }
 ```
 
-The song will appear in the selector automatically — no code changes required.
+Each bar is a string of tokens, `WHAT:BEATS`:
+
+| Token | Meaning |
+|---|---|
+| `C4:1` | C4 for one beat (`1/2`, `3/4` and `1.5` also work) |
+| `C3+G3:2` | A chord, two beats |
+| `r:1/2` | Half a beat of rest |
+| `~:3` | Keep the previous note ringing for three more beats (a tie across a bar line) |
+
+Flats are fine (`Bb4` is read as `A#4`). `velocity` is how hard each hand plays (0 to 1) and `release` is how long notes ring after they end, in seconds. A typo is reported with the hand and bar where it is, for example `Bad token "G3" in left, bar 2`.
+
+Then add the song to `config/songsData.json`:
+
+```json
+{ "title": "My Song - Artist", "filepath": "songs/piano/my-song.json" }
+```
+
+The older step format (`"musicSheet": [{ "notes": ["E4"], "duration": 300 }]`, durations in milliseconds) still plays.
+
+The tests check that every song in the list parses, stays on the keyboard and that both hands end on the same beat, so `npm test` is a quick way to proofread a new sheet.
+
+## Running it
+
+**Prerequisites:** Node.js 22 or newer (only for the tests and the local server; nothing is installed).
+
+```bash
+git clone https://github.com/luangrezende/piano-js.git
+cd piano-js
+npm test
+npm run dev
+```
+
+Open http://localhost:3000. On Windows, `run.cmd` runs the tests, starts the server and opens the browser.
+
+## Project structure
+
+```
+piano-js/
+├── index.html
+├── run.cmd                 # Windows: test, serve, open
+├── config/
+│   ├── pianoData.json      # Brand, key range, keyboard shortcuts and the sound settings
+│   └── songsData.json      # Songs shown in the selector
+├── songs/piano/            # Song sheets
+├── tests/music.test.js     # Note math, the sheet parser and every song (node:test)
+└── src/
+    ├── main.js             # Loads the config and wires everything up
+    ├── style.css
+    ├── core/
+    │   ├── api.js          # JSON fetch helper
+    │   ├── music.js        # Note names, frequencies and the sheet parser (no DOM, no audio)
+    │   ├── audio.js        # The synth: partials, hammer, pedal, reverb
+    │   └── player.js       # Plays a song on the audio clock and moves the keys
+    ├── piano/piano.js      # Draws the keys, mouse/touch/keyboard input
+    └── ui/controls.js      # Song picker, play button, skins, labels and language
+```
+
+## Keyboard
+
+| Notes | White keys | Black keys |
+|---|---|---|
+| C4 to B4 | `A` `S` `D` `F` `G` `H` `J` | `Q` `W` `E` `R` `T` |
+| C5 to B5 | `K` `L` `;` `Z` `X` `C` `V` | `Y` `U` `I` `O` `P` |
+| C3 to B3 | the C4 row with **Shift** | |
+
+Shortcuts follow the physical key, so they work on any layout (on a Brazilian ABNT2 keyboard, `;` is the `Ç` key). Keys pressed with Ctrl, Alt or Meta are left to the browser.
+
+## Deployment
+
+The site is static and is published by GitHub Pages from `main`. `npm start` serves it on `$PORT` for hosts that expect a running process.
 
 ## License
 
