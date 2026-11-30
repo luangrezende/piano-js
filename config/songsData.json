@@ -1,18 +1,12 @@
 {
   "songs": {
     "piano": [
-      {
-        "title": "Carol Of The Bells - Mykola Leontovych",
-        "filepath": "songs/piano/song1.json"
-      },
-      {
-        "title": "Interstellar - No Time For Caution",
-        "filepath": "songs/piano/song2.json"
-      },
-      {
-        "title": "Married Life - Up Soundtrack",
-        "filepath": "songs/piano/song3.json"
-      }
+      { "title": "Carol Of The Bells - Mykola Leontovych", "filepath": "songs/piano/song1.json" },
+      { "title": "Interstellar - No Time For Caution", "filepath": "songs/piano/song2.json" },
+      { "title": "Married Life - Up Soundtrack", "filepath": "songs/piano/song3.json" },
+      { "title": "Minuet in G - Christian Petzold", "filepath": "songs/piano/minuet-in-g.json" },
+      { "title": "Gymnopédie No. 1 - Erik Satie", "filepath": "songs/piano/gymnopedie-1.json" },
+      { "title": "Canon in D - Johann Pachelbel", "filepath": "songs/piano/canon-in-d.json" }
     ]
   }
 }
