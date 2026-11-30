@@ -1,4 +1,10 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white-key: 52px;
+  --black-key: 34px;
+  --key-gap: 1px;
+}
 [hidden] { display: none !important; }
 
 body {
@@ -72,14 +78,15 @@ body {
 .piano-keys {
   position: relative;
   display: flex;
-  gap: 1px;
+  gap: var(--key-gap);
   background: #080503;
+  touch-action: none;
   line-height: 0;
 }
 
 .key-white {
   flex-shrink: 0;
-  width: 52px;
+  width: var(--white-key);
   height: 215px;
   background: linear-gradient(180deg,
     #f6f1e9 0%,
@@ -150,7 +157,7 @@ body {
 .key-black {
   position: absolute;
   top: 0;
-  width: 34px;
+  width: var(--black-key);
   height: 140px;
   background: linear-gradient(180deg,
     #151515 0%,
@@ -245,6 +252,12 @@ body {
   left: 16px;
 }
 
+.language-selector {
+  position: fixed;
+  top: 56px;
+  left: 16px;
+}
+
 .label-toggle {
   position: fixed;
   top: 56px;
@@ -317,6 +330,7 @@ body {
 
 .hint {
   margin-top: 32px;
+  text-align: center;
   color: #383028;
   font-size: 0.65rem;
   letter-spacing: 0.18em;
@@ -355,4 +369,19 @@ body {
 
 .layout--clean .hint {
   color: #b0a89e;
+}
+/* Phones: the song picker gets its own row under the pills. */
+@media (max-width: 640px) {
+  .song-selector {
+    top: 96px;
+    left: 16px;
+    justify-content: flex-end;
+  }
+
+  .song-selector select {
+    field-sizing: fixed;
+    min-width: 0;
+    flex: 1;
+    text-overflow: ellipsis;
+  }
 }

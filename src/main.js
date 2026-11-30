@@ -1,10 +1,12 @@
 import { fetchJSON } from './core/api.js';
-import { buildPiano, triggerNote as pianoTriggerNote } from './piano/piano.js';
+import { configureSound } from './core/audio.js';
+import { buildPiano } from './piano/piano.js';
 import {
+  fitToScreen,
+  setupLabelToggle,
+  setupLanguage,
   setupLayoutSelector,
-  setupPiano,
-  setupToggleListeners,
-  setupPlayButtonListener,
+  setupSongs,
 } from './ui/controls.js';
 
 async function init() {
@@ -13,11 +15,16 @@ async function init() {
     fetchJSON('config/songsData.json'),
   ]);
 
-  buildPiano(pianoData);
-  setupPiano(songsData, pianoTriggerNote);
+  configureSound(pianoData.sound);
+  const piano = buildPiano(pianoData);
+
+  setupSongs(songsData.songs.piano ?? [], piano);
   setupLayoutSelector();
-  setupToggleListeners();
-  setupPlayButtonListener();
+  setupLabelToggle();
+  setupLanguage();
+
+  await document.fonts?.ready;
+  fitToScreen();
 }
 
 init();

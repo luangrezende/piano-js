@@ -16,12 +16,17 @@
     </div>
 
     <div class="label-toggle pill-selector">
-      <button class="pill-selector__btn label-toggle__btn active" id="toggle-keys">keys</button>
-      <button class="pill-selector__btn label-toggle__btn" id="toggle-notes">notes</button>
+      <button class="pill-selector__btn label-toggle__btn active" data-labels="keyboard">keys</button>
+      <button class="pill-selector__btn label-toggle__btn" data-labels="note">notes</button>
+    </div>
+
+    <div class="language-selector pill-selector">
+      <button class="pill-selector__btn language-selector__btn active" data-lang="pt">pt</button>
+      <button class="pill-selector__btn language-selector__btn" data-lang="en">en</button>
     </div>
 
     <div class="song-selector">
-      <select id="song-list"></select>
+      <select id="song-list" aria-label="Song"></select>
       <button id="play-btn">
         <span id="play-icon">&#9654;</span>
       </button>
@@ -33,9 +38,7 @@
         <div class="piano-keys" id="piano"></div>
         <span class="signature" id="piano-signature"></span>
       </div>
-      <div class="hint">
-        Clique ou use o teclado.
-      </div>
+      <div class="hint" id="hint">Clique ou use o teclado</div>
     </div>
 
     <script type="module" src="src/main.js"></script>

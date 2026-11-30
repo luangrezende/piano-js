@@ -1,40 +1,28 @@
 {
   "brand": "Celina",
   "signature": "by Luan Gomes",
-  "keyMap": [
-    { "note": "C4", "type": "white", "freq": 261.63, "keyboardKey": "a" },
-    { "note": "C#4", "type": "black", "freq": 277.18, "keyboardKey": "q" },
-    { "note": "D4", "type": "white", "freq": 293.66, "keyboardKey": "s" },
-    { "note": "D#4", "type": "black", "freq": 311.13, "keyboardKey": "w" },
-    { "note": "E4", "type": "white", "freq": 329.63, "keyboardKey": "d" },
-    { "note": "F4", "type": "white", "freq": 349.23, "keyboardKey": "f" },
-    { "note": "F#4", "type": "black", "freq": 369.99, "keyboardKey": "e" },
-    { "note": "G4", "type": "white", "freq": 392.0, "keyboardKey": "g" },
-    { "note": "G#4", "type": "black", "freq": 415.3, "keyboardKey": "r" },
-    { "note": "A4", "type": "white", "freq": 440.0, "keyboardKey": "h" },
-    { "note": "A#4", "type": "black", "freq": 466.16, "keyboardKey": "t" },
-    { "note": "B4", "type": "white", "freq": 493.88, "keyboardKey": "j" },
-    { "note": "C5", "type": "white", "freq": 523.25, "keyboardKey": "k" },
-    { "note": "C#5", "type": "black", "freq": 554.37, "keyboardKey": "y" },
-    { "note": "D5", "type": "white", "freq": 587.33, "keyboardKey": "l" },
-    { "note": "D#5", "type": "black", "freq": 622.25, "keyboardKey": "u" },
-    { "note": "E5", "type": "white", "freq": 659.25, "keyboardKey": ";" },
-    { "note": "F5", "type": "white", "freq": 698.46, "keyboardKey": "z" },
-    { "note": "F#5", "type": "black", "freq": 739.99, "keyboardKey": "i" },
-    { "note": "G5", "type": "white", "freq": 783.99, "keyboardKey": "x" },
-    { "note": "G#5", "type": "black", "freq": 830.61, "keyboardKey": "o" },
-    { "note": "A5", "type": "white", "freq": 880.0, "keyboardKey": "c" },
-    { "note": "A#5", "type": "black", "freq": 932.33, "keyboardKey": "p" },
-    { "note": "B5", "type": "white", "freq": 987.77, "keyboardKey": "v" }
-  ],
-  "harmonics": [
-    { "freqMult": 1, "amplitude": 0.62, "decay": 3.1 },
-    { "freqMult": 2, "amplitude": 0.27, "decay": 2.0 },
-    { "freqMult": 3, "amplitude": 0.145, "decay": 1.35 },
-    { "freqMult": 4, "amplitude": 0.075, "decay": 0.95 },
-    { "freqMult": 5, "amplitude": 0.035, "decay": 0.62 },
-    { "freqMult": 6, "amplitude": 0.018, "decay": 0.42 },
-    { "freqMult": 7, "amplitude": 0.008, "decay": 0.24 },
-    { "freqMult": 8, "amplitude": 0.004, "decay": 0.16 }
-  ]
+  "range": ["C3", "C6"],
+  "shortcuts": {
+    "C4": "a", "C#4": "q", "D4": "s", "D#4": "w", "E4": "d", "F4": "f", "F#4": "e",
+    "G4": "g", "G#4": "r", "A4": "h", "A#4": "t", "B4": "j",
+    "C5": "k", "C#5": "y", "D5": "l", "D#5": "u", "E5": ";", "F5": "z", "F#5": "i",
+    "G5": "x", "G#5": "o", "A5": "c", "A#5": "p", "B5": "v"
+  },
+  "sound": {
+    "harmonics": [
+      { "freqMult": 1, "amplitude": 0.62, "decay": 3.1 },
+      { "freqMult": 2, "amplitude": 0.27, "decay": 2.0 },
+      { "freqMult": 3, "amplitude": 0.145, "decay": 1.35 },
+      { "freqMult": 4, "amplitude": 0.075, "decay": 0.95 },
+      { "freqMult": 5, "amplitude": 0.035, "decay": 0.62 },
+      { "freqMult": 6, "amplitude": 0.018, "decay": 0.42 },
+      { "freqMult": 7, "amplitude": 0.008, "decay": 0.24 },
+      { "freqMult": 8, "amplitude": 0.004, "decay": 0.16 }
+    ],
+    "inharmonicity": 0.0004,
+    "unisonCents": [-0.9, 0.9],
+    "hammer": 0.18,
+    "release": 0.12,
+    "reverb": { "seconds": 2.2, "mix": 0.16 }
+  }
 }
