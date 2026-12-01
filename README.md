@@ -8,6 +8,8 @@ A small piano you can play in the browser, with a sound I built from scratch on 
 
 **Play it:** https://luangrezende.github.io/piano-js/
 
+![The piano Celina in the classic theme, with the keyboard shortcut on each key and the song picker at the top](docs/images/piano.png)
+
 ## What it does
 
 - **Three octaves (C3 to C6)** played with the mouse, touch (slide a finger across the keys) or the computer keyboard.
@@ -69,7 +71,7 @@ The older step format (`"musicSheet": [{ "notes": ["E4"], "duration": 300 }]`, d
 
 The tests check that every song in the list parses, stays on the keyboard and that both hands end on the same beat, so `npm test` is a quick way to proofread a new sheet.
 
-## Running it
+## Quick start
 
 **Prerequisites:** Node.js 22 or newer (only for the tests and the local server; nothing is installed).
 
